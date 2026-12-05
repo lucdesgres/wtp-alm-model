@@ -1,0 +1,111 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[margin=1.25cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,graphicx,parskip,microtype,titlesec,enumitem}
+\titlespacing*{\section}{0pt}{4pt}{1pt}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{0.6em}{}
+\setlist{itemsep=0pt,topsep=1pt,parsep=0pt}
+\setlength{\parskip}{2pt}
+\begin{document}
+\begin{center}
+{\large\bfseries Old and new Dutch pension rules: how often are pensions cut?}\\[1pt]
+Luc Desgres $\cdot$ personal project, interest rates of 30 November 2026
+\end{center}
+
+\section{What I compare and what I find}
+The Netherlands is moving from the old rules, FTK (Financieel Toetsingskader), to a new law, Wtp (Wet toekomst pensioenen). Under FTK the fund promises a pension and checks its \emph{funding ratio}: assets divided by the value today of all promised pensions. Under the Wtp version modelled here, the \emph{solidaire premieregeling} (solidarity premium scheme), each age group has its own pot of money, and a shared buffer called the \emph{solidarity reserve} protects pensions already being paid. I run both on the same 2{,}000 random futures (\emph{scenarios}) of 30 years, with the same starting money and investments, and look at people who are already retired (age 70).
+\begin{itemize}
+\item In my base case (starting funding ratio 110\%), the chance of at least one \emph{cut} (the pension in euros is lower than the year before) is 47.8\% under Wtp and 28.0\% under FTK.
+\item The Wtp design moves this a lot. \emph{Spreading} a gain or loss over 5 years, with the reserve kept, gives 23.5\% (below FTK on all 5 random seeds, starting points of the random numbers), but over 3 years Wtp stays above FTK (29.9\%). A 10\% starting reserve gives 20.0\%, but pensions then start at 0.990.
+\item The start matters as much. DNB, the Dutch central bank, reports an average funding ratio of 136.1\% for FTK funds (third quarter 2026). Wtp's cut chance is the same at every start; FTK's goes from 51.8\% at 100\% to 6.6\% at 136.1\%. At 136.1\%, every Wtp design I tested has more cuts than FTK, although Wtp still pays more (median 1.33 against 1.00).
+\item The middle (\emph{median}) retiree pension in year 20, after inflation (rising prices), is 1.07 under Wtp and 0.90 under FTK (1.00 = the pension built up today). My FTK fund keeps its \emph{surplus} (money above what the promises need). If it hands out each year 10\% of the funding above 130\%, FTK reaches 1.03; at 20\%, 1.09.
+\item The bad case (5th \emph{percentile}: only 5\% of scenarios are worse) is higher under Wtp in the base case: 0.76 against 0.60.
+\end{itemize}
+So the answer depends on the start and the design, and I do not conclude that one system is better.
+
+\section{Interest rates and markets}
+\textbf{Starting curve.} A \emph{yield curve} gives the interest rate for each loan length. I use the euro risk-free curve (rates without default risk) published by EIOPA, the EU insurance supervisor, without its volatility adjustment (an add-on for insurers). Up to 30 years it lies between 3.15\% and 3.27\%. Beyond 20 years, the last point taken from markets, EIOPA extends it towards a fixed long-term yearly rate of 3.30\%.
+
+\textbf{Future rates} follow the Hull--White one-factor model: one random number, the short-term rate $r_t$, moves the whole curve.
+\[dr_t=(\theta(t)-a\,r_t)\,dt+\sigma_r\,dW^r_t,\qquad \theta(t)=\frac{\partial f(0,t)}{\partial t}+a f(0,t)+\frac{\sigma_r^2}{2a}\left(1-e^{-2at}\right)\]
+$a=0.03$ is the pull back towards normal (mean reversion), $\sigma_r=1.2\%$ the size of yearly swings (volatility), $dW$ a random shock, and $f(0,t)$ today's rate for lending at future time $t$ (forward rate). $\theta(t)$ is chosen so that the model matches today's curve. \textbf{Shares} follow geometric Brownian motion (random percentage steps): they earn $r_t$ plus 4.5\% a year (the share premium), with 16\% volatility and correlation (tendency to move together) of $-0.20$ with rate shocks. \textbf{Bonds} are a 17-year zero-coupon bond (one payment at the end), renewed yearly. The fund holds half in each. These settings are standard-looking assumptions, not fitted to market prices. The 2{,}000 scenarios are 1{,}000 random draws and their mirror images.
+
+\textbf{Checks.} The model's curve today matches the input by construction. The average simulated discounting (valuing a later euro today) over 200,000 scenarios matches it within 0.24 basis points (1 basis point = 0.01\%); with the 2{,}000 used for results the gap is 14, which is sampling noise. A test changes everything after year $K$, for each $K$ from 0 to 29, and finds nothing changes up to $K$, so I found no use of future information.
+
+\section{The fund and the two sets of rules}
+A \emph{closed} fund (no new members or contributions) with three groups (\emph{cohorts}): young workers aged 35 (35 people, pension built up so far 0.30 a year each), older workers aged 55 (35, 0.75) and retirees aged 70 (30, 1.00). Pensions start at 68 and are paid while alive. Death rates follow the Gompertz--Makeham formula (risk of dying rising steadily with age), set to a life expectancy of 84 at birth. Of all promised pensions, the retirees' part is 60\%. Both systems start with assets equal to 110\% of the promises.
+
+\textbf{FTK.} Pensions rise with up to 2\% inflation (\emph{indexation}): nothing at a funding ratio of 110\% or lower, in full at 130\%. Below 95\% they are cut, closing a fifth of the gap to 100\% each year. The bonds cover 64\% of the promises' sensitivity to rate changes.
+
+\textbf{Wtp.} At the changeover (\emph{invaren}), 5\% of assets goes to the reserve and the rest is split in proportion to the old promises, so pensions start at 1.045. Each pot first gets a \emph{protection return}: the one-year interest rate plus a fraction, the \emph{interest hedge} (retirees 0.9, older workers 0.6, young 0.2) of the extra gain or loss that rate changes cause in the value of its own future pensions. What the fund earned beyond that, the \emph{excess return}, is shared by pot size times a weight (1.00 young, 0.60 older, 0.25 retired). A group takes the retired weight and hedge when it retires. A pot cannot go below zero; the other pots carry the rest. The weights are relative: a retiree's euro carries 0.59 times the fund's average excess return at the start, 0.45 in year 12 and 0.69 in year 13, when the older workers also take the low weight. 10\% of positive excess return fills the reserve (at most 15\% of assets before pensions are paid; afterwards at most 16.9\%). The reserve tops up pensions in payment that would fall, oldest first. Each pension is the pot divided by the cost today of paying 1 a year for life (the \emph{annuity factor}) times the number of people (no planned rise or fall). \textbf{Spreading} (off in the base case) phases a shock in as $1/N$ now, $2/N$ next year, up to the full amount after $N$ years; the reserve still acts first. This is simpler than the legal method. The README gives reasons for each setting.
+
+\textbf{Terms used in the test table.} \emph{Share premium}: how much more shares earn than the interest rate. \emph{Return weight}: a group's part of the excess return. \emph{Longer lives}: in year 10 death rates are revised without warning, adding 1.8 years at age 68. \emph{Uncertain inflation}: varies around 2\% (a share 0.6 of last year's gap carries over; volatility 1\%).
+
+
+\section{Results}
+\begin{center}\footnotesize
+\begin{tabular}{lrr}\toprule
+Retirees, 30 years & FTK & Wtp\\\midrule
+Chance of at least one cut & 28.0\% & 47.8\%\\
+Chance of a cut larger than 2\% & 19.0\% & 41.1\%\\
+Chance the pension is ever below 1.00 & 23.4\% & 9.3\%\\
+Average size of one cut & 2.6\% & 3.2\%\\
+Pension after inflation, year 10: bad / median / good & 0.75 / 0.92 / 1.00 & 0.87 / 1.05 / 1.23\\
+Pension after inflation, year 20: bad / median / good & 0.60 / 0.90 / 1.00 & 0.76 / 1.07 / 1.37\\
+Pension after inflation, year 30: bad / median / good & 0.53 / 0.90 / 1.00 & 0.70 / 1.06 / 1.41\\\bottomrule
+\end{tabular}
+\end{center}
+Bad and good are the 5th and 95th percentiles. Up to year 13 the chances of a cut are close (24.4\% FTK, 27.7\% Wtp). After that the older workers retire and also draw on the reserve; if only today's retirees could, the Wtp chance would be 32.1\%. Wtp pensions start at 1.045; measured from its own start, the chance of ever being lower is 16.6\%. Only 8\% of retirees live all 30 years.
+\begin{center}
+\includegraphics[width=0.80\textwidth]{outputs/figures/regime_payout_comparison.png}
+\end{center}
+
+\textbf{What changes the answer.} Each row changes the base case in one way, as named. Start is the first Wtp pension (FTK starts at 1.000). Median and bad case are year-20 pensions after inflation.
+\begin{center}\scriptsize
+\begin{tabular}{lrrrrrrr}\toprule
+ & \multicolumn{2}{c}{Chance of a cut} & Wtp & \multicolumn{2}{c}{Median} & \multicolumn{2}{c}{Bad case}\\
+What changes & FTK & Wtp & start & FTK & Wtp & FTK & Wtp\\\midrule
+Base case & 28.0\% & 47.8\% & 1.045 & 0.90 & 1.07 & 0.60 & 0.76 \\
+Wtp: no solidarity reserve & 28.0\% & 100.0\% & 1.100 & 0.90 & 0.93 & 0.60 & 0.66 \\
+Wtp: reserve starts at 10\% & 28.0\% & 20.0\% & 0.990 & 0.90 & 1.07 & 0.60 & 0.82 \\
+Wtp: shocks spread over 3 years & 28.0\% & 29.9\% & 1.045 & 0.90 & 1.03 & 0.60 & 0.76 \\
+Wtp: shocks spread over 5 years & 28.0\% & 23.5\% & 1.045 & 0.90 & 1.01 & 0.60 & 0.76 \\
+Wtp: shocks spread over 10 years & 28.0\% & 19.2\% & 1.045 & 0.90 & 0.99 & 0.60 & 0.75 \\
+Wtp: retiree return weight 0.10 & 28.0\% & 13.4\% & 1.045 & 0.90 & 0.91 & 0.60 & 0.80 \\
+Wtp: retiree return weight 0.50 & 28.0\% & 78.0\% & 1.045 & 0.90 & 1.22 & 0.60 & 0.70 \\
+Wtp: only 5\% of excess return fills the reserve & 28.0\% & 63.5\% & 1.045 & 0.90 & 1.07 & 0.60 & 0.73 \\
+FTK: hands out 5\% of funding above 130\% a year & 28.7\% & 47.8\% & 1.045 & 0.98 & 1.07 & 0.60 & 0.76 \\
+FTK: hands out 20\% of funding above 130\% a year & 30.4\% & 47.8\% & 1.045 & 1.09 & 1.07 & 0.61 & 0.76 \\
+Wtp: spread over 5 years, no reserve & 28.0\% & 98.5\% & 1.100 & 0.90 & 0.96 & 0.60 & 0.64 \\
+Wtp: reserve fills only half a shortfall & 28.0\% & 100.0\% & 1.045 & 0.90 & 0.99 & 0.60 & 0.74 \\
+Wtp: only today's retirees may use the reserve & 28.0\% & 32.1\% & 1.045 & 0.90 & 1.08 & 0.60 & 0.79 \\
+Wtp: pensions priced to rise 1\% a year & 28.0\% & 28.5\% & 0.953 & 0.90 & 1.14 & 0.60 & 0.84 \\
+Wtp: pensions priced to fall 1\% a year & 28.0\% & 67.2\% & 1.141 & 0.90 & 1.01 & 0.60 & 0.68 \\
+Wtp: groups keep their starting risk settings after retiring & 28.0\% & 56.7\% & 1.045 & 0.90 & 1.01 & 0.60 & 0.76 \\
+Wtp: risk settings change gradually with age & 28.0\% & 57.2\% & 1.045 & 0.90 & 1.14 & 0.60 & 0.75 \\
+Wtp: young return weight 1.5 & 28.0\% & 36.0\% & 1.045 & 0.90 & 1.02 & 0.60 & 0.78 \\
+Half the fund is retired (25 / 25 / 50 people) & 25.2\% & 68.0\% & 1.045 & 0.91 & 1.10 & 0.61 & 0.68 \\
+Starting funding ratio 100\% & 51.8\% & 47.8\% & 0.950 & 0.84 & 0.98 & 0.53 & 0.69 \\
+Starting funding ratio 120\% & 15.7\% & 47.8\% & 1.140 & 0.96 & 1.17 & 0.67 & 0.83 \\
+Starting funding ratio 125\% & 12.2\% & 47.8\% & 1.188 & 0.97 & 1.22 & 0.71 & 0.86 \\
+Starting funding ratio 136.1\% & 6.6\% & 47.8\% & 1.293 & 1.00 & 1.33 & 0.79 & 0.94 \\
+30\% shares, 70\% bonds & 15.1\% & 46.1\% & 1.045 & 0.86 & 0.95 & 0.65 & 0.72 \\
+70\% shares, 30\% bonds & 39.1\% & 58.2\% & 1.045 & 0.92 & 1.24 & 0.53 & 0.76 \\
+Workers have built up half as much & 25.6\% & 64.3\% & 1.045 & 0.91 & 1.09 & 0.61 & 0.70 \\
+People live longer (surprise in year 10) & 32.5\% & 59.1\% & 1.045 & 0.89 & 1.03 & 0.56 & 0.70 \\
+Share premium 2.5\% instead of 4.5\% & 42.4\% & 66.8\% & 1.045 & 0.84 & 0.99 & 0.51 & 0.65 \\
+Share swings 20\% instead of 16\% & 42.3\% & 66.1\% & 1.045 & 0.88 & 1.12 & 0.51 & 0.68 \\
+Uncertain inflation & 28.5\% & 47.8\% & 1.045 & 0.91 & 1.07 & 0.59 & 0.74 \\
+Average short rate follows today's curve & 31.1\% & 48.6\% & 1.045 & 0.89 & 1.07 & 0.58 & 0.76 \\
+The same, Wtp spreading over 5 years & 31.1\% & 23.7\% & 1.045 & 0.89 & 1.00 & 0.58 & 0.76 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Who gets the money.} I value each group's pensions in today's money with \emph{risk-neutral valuation} (share premium set to zero, 20,000 scenarios), counting what is left after year 30 at its value then. Shares of starting assets, young / older / retired / no group: FTK 6.3\% / 31.2\% / 54.8\% / 7.8\%; Wtp 5.4\% / 31.7\% / 62.4\% / 0.6\%. Retirees get more under Wtp, but if everything left over went to them in both systems the lead is only 0.2 to 0.6 percentage points over 5 seeds. Older workers get more under Wtp if FTK's surplus is left out, and less if it is shared in proportion (33.8\%). The young get less under Wtp both ways. Without a reserve the Wtp sharing rules move almost no value between groups, so its differences come from the starting split and the reserve.
+
+\section{Limits}
+Weakness: the scenarios use the rate model's pricing version, so the average short rate drifts from 3.1\% to 6.0\% in year 30, against a forward rate (implied by today's curve) of 3.2\%. A rough test that follows the forward rates (added after the first results; bonds then also earn extra) gives cut chances of 31.1\% (FTK) and 48.6\% (Wtp).
+
+Not tested (reason): fitting to prices of interest-rate options, contracts that pay when rates move (no data); inflation linked to rates or shares (no estimate); random life expectancy and new members with contributions (need further models); official changeover and spreading methods (not built); FTK recovery plans, timetables to repair a shortfall, and catch-up indexation, making up missed rises (need memory of past years); other assets, crashes, changing volatility (more data); over 30 years (I fixed the horizon at 30); a share mix that changes as members age (needs a rule I have not built). Cut chances over 5 seeds: 25.9\% to 28.0\% (FTK), 46.5\% to 47.8\% (Wtp). Changed after seeing results: the zero limit on pots (a retiree weight of 0.10 hits it in 3.4\% of scenarios), and that groups take retired settings when they retire. Keeping starting settings gives 56.7\% for Wtp; changing them gradually with age, 57.2\%.
+\end{document}

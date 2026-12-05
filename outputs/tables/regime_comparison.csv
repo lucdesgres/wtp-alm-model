@@ -1,0 +1,7 @@
+metric,FTK,Wtp
+P(at least one nominal cut),0.279500,0.478000
+P(at least one cut larger than 2%),0.190000,0.411500
+P(pension ever below the amount accrued today),0.234000,0.093500
+Average number of cut years,1.279000,2.105000
+"Cumulative cut severity, given a cut",0.118847,0.142318
+Average size of one cut,0.025972,0.032317

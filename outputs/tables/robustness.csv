@@ -1,0 +1,51 @@
+group,case,FTK chance of a cut,Wtp chance of a cut,FTK median real pension year 20,Wtp median real pension year 20,FTK bad case (p5) year 20,Wtp bad case (p5) year 20
+base,Base case,0.279500,0.478000,0.904350,1.073939,0.603832,0.759010
+design,Wtp: no solidarity reserve,0.279500,1.000000,0.904350,0.932900,0.603832,0.657039
+design,Wtp: reserve starts at 10%,0.279500,0.200000,0.904350,1.073194,0.603832,0.820825
+design,Wtp: shocks spread over 3 years,0.279500,0.299000,0.904350,1.033151,0.603832,0.760215
+design,Wtp: shocks spread over 5 years,0.279500,0.235000,0.904350,1.009080,0.603832,0.759532
+design,Wtp: shocks spread over 10 years,0.279500,0.192500,0.904350,0.989002,0.603832,0.751152
+design,Wtp: retiree return weight 0.10,0.279500,0.133500,0.904350,0.905488,0.603832,0.799280
+design,Wtp: retiree return weight 0.50,0.279500,0.780000,0.904350,1.220131,0.603832,0.702049
+design,Wtp: retiree interest hedge 100%,0.279500,0.488000,0.904350,1.071928,0.603832,0.757327
+design,Wtp: only 5% of excess return fills the reserve,0.279500,0.635000,0.904350,1.069417,0.603832,0.733278
+design,FTK: cuts only below 90% funding,0.199000,0.478000,0.904778,1.073939,0.609200,0.759010
+design,FTK: cuts close a tenth of the gap a year,0.279500,0.478000,0.904613,1.073939,0.618640,0.759010
+design,FTK: hands out 10% of funding above 130% a year,0.292000,0.478000,1.034815,1.073939,0.605511,0.759010
+design,FTK: hands out 5% of funding above 130% a year,0.287000,0.478000,0.984512,1.073939,0.604635,0.759010
+design,FTK: hands out 20% of funding above 130% a year,0.304000,0.478000,1.093555,1.073939,0.605965,0.759010
+design,"FTK: pensions rise from 105%, in full at 125%",0.311000,0.478000,0.920861,1.073939,0.606959,0.759010
+design,"Wtp: spread over 5 years, no reserve",0.279500,0.985000,0.904350,0.958259,0.603832,0.643403
+design,Wtp: reserve at most 10%,0.279500,0.505500,0.904350,1.081194,0.603832,0.758443
+design,Wtp: reserve fills only half a shortfall,0.279500,1.000000,0.904350,0.985287,0.603832,0.742159
+design,Wtp: later retirees draw on the reserve first,0.279500,0.525500,0.904350,1.053784,0.603832,0.720886
+design,Wtp: only today's retirees may use the reserve,0.279500,0.321000,0.904350,1.082652,0.603832,0.790312
+design,Wtp: pensions priced to rise 1% a year,0.279500,0.285500,0.904350,1.138661,0.603832,0.841597
+design,Wtp: pensions priced to fall 1% a year,0.279500,0.672000,0.904350,1.009327,0.603832,0.677008
+design,Wtp: groups keep their starting risk settings after retiring,0.279500,0.567000,0.904350,1.012849,0.603832,0.763853
+design,Wtp: risk settings change gradually with age,0.279500,0.572500,0.904350,1.144280,0.603832,0.754589
+design,Wtp: young return weight 1.5,0.279500,0.360500,0.904350,1.021478,0.603832,0.775831
+design,Wtp: older workers' return weight 0.9,0.279500,0.386000,0.904350,1.027451,0.603832,0.773211
+design,Wtp: workers' interest hedge 0.5 and 0.9,0.279500,0.461000,0.904350,1.090803,0.603832,0.765143
+fund,Retirement at 67,0.282000,0.478000,0.904479,1.073043,0.603258,0.757684
+fund,Half the fund is retired (25 / 25 / 50 people),0.252500,0.680500,0.910154,1.095754,0.610728,0.684145
+fund,Bonds of 10 years instead of 17,0.332500,0.457500,0.912681,1.085930,0.562732,0.774902
+fund,Starting funding ratio 100%,0.518000,0.478000,0.837010,0.976308,0.534235,0.690009
+fund,Starting funding ratio 120%,0.156500,0.478000,0.955635,1.171570,0.671475,0.828011
+fund,Starting funding ratio 125%,0.122500,0.478000,0.974873,1.220385,0.709270,0.862512
+fund,Starting funding ratio 136.1%,0.065500,0.478000,0.998466,1.328755,0.785394,0.939103
+fund,"30% shares, 70% bonds",0.151000,0.461000,0.860664,0.945943,0.650362,0.723278
+fund,"70% shares, 30% bonds",0.390500,0.582500,0.915703,1.241650,0.529765,0.759799
+fund,Workers have built up half as much,0.256000,0.643500,0.909263,1.092866,0.610191,0.699648
+fund,People live longer (surprise in year 10),0.325000,0.591000,0.887004,1.027742,0.563276,0.695086
+market,Share premium 2.5% instead of 4.5%,0.424500,0.668000,0.843605,0.987714,0.508230,0.651845
+market,Bonds earn an extra 1% a year,0.222000,0.365500,0.923858,1.108445,0.653799,0.815676
+market,Rate swings 0.8% instead of 1.2%,0.277500,0.474000,0.892655,1.071865,0.610911,0.758933
+market,Rates pulled back faster (a = 0.10),0.272000,0.466000,0.890122,1.069728,0.612756,0.768481
+market,Share swings 20% instead of 16%,0.423000,0.661500,0.882242,1.117265,0.507061,0.676935
+market,Rate-share correlation +0.2,0.346500,0.464500,0.911220,1.092732,0.556508,0.767173
+market,Starting rates 1 point lower,0.299000,0.422500,0.904766,1.057731,0.601528,0.775068
+market,Starting rates 1 point higher,0.265500,0.515500,0.906381,1.089101,0.604888,0.742312
+market,Uncertain inflation,0.285000,0.478000,0.908049,1.074252,0.588717,0.742282
+market,Average short rate follows today's curve,0.311000,0.486000,0.893009,1.071290,0.582754,0.759920
+market,"The same, Wtp spreading over 5 years",0.311000,0.237000,0.893009,1.004289,0.582754,0.760157
